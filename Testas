@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Ethical Hacking — Mokomasis pavyzdys</title>
+  <style>
+    body { font-family: system-ui, Arial; padding: 24px; max-width: 720px; }
+    input, button { font-size: 1rem; padding: .5rem; }
+    #result { margin-top: 16px; padding: 12px; border-radius: 8px; display: none; }
+    .ok { background: #e6ffed; border: 1px solid #b7f0c8; }
+    .bad { background: #fff0f0; border: 1px solid #f0b7b7; }
+    pre { background:#f7f7f7; padding:12px; border-radius:6px; overflow:auto; }
+  </style>
+</head>
+<body>
+  <h1>Mokomasis: Kliento-pusės "raktas"</h1>
+  <p>Įvesk raktą žemiau. (Pastaba: šis raktas saugomas JS kintamajame — tai **netinkama** saugumo praktika.)</p>
+
+  <label for="key">Įvesk raktą:</label>
+  <input id="key" type="password" placeholder="Įvesk raktą" />
+  <button id="check">Patikrinti</button>
+
+  <div id="result" role="status"></div>
+
+  <h2>Kas vyksta (mokymuisi)</h2>
+  <p>Jei atidarysi naršyklės DevTools → <strong>Sources</strong> arba peržiūrėsi puslapio HTML/JS, rasi, kur saugomas raktas.</p>
+
+ 
+
+
+
+
+
+  <script>
+    // --- VULNERABLE: raktas aiškiai užkoduotas JS -->
+    const SECRET_KEY = "ctf{kliento_puses_raktas_pvz}";
+
+    const secretPayload = " FLAG yra " + SECRET_KEY;
+
+    function showResult(text, ok=true) {
+      const el = document.getElementById("result");
+      el.textContent = text;
+      el.className = ok ? "ok" : "bad";
+      el.style.display = "block";
+    }
+
+    document.getElementById("check").addEventListener("click", () => {
+      const v = document.getElementById("key").value;
+      // Vietinė patikra — tik demonstracinė
+      if (v === SECRET_KEY) {
+        showResult("Sveikinu. Nulaužei pirmą puslapį! " + secretPayload, true);
+      } else {
+        showResult("Neteisingas raktas.", false);
+      }
+    });
+  </script>
+</body>
+</html>
